@@ -141,9 +141,40 @@ public class TestUserSearch
     [QueryProperties(ComparisonOperator.Contains, "FirstName", "Username")]
     public string Keyword { get; set; }
 }
-var result = datasource.BuildQuery(new { Keyword = "Fa" });
+var result = datasource.BuildQuery(new TestUserSearch { Keyword = "Fa" });
 //The resulting query would be best described with the follwing expression:
 dataSource.Where(x => x.FirstName.Contains("Fa") || x.Username.Contains("Fa"));
 ```
 
+### WithAnyProperty
+This attribute is used for collection navigation properties, when the predicate should not be applied directly to the object of interest, but to a collection it holds. When used, if only one collection element matches the predicate, parent object is contained within the result. 
 
+Example: we have a database table for product, where each product can have many attributes and we want to filter out the products based on the attribute name - to return only products whose attribute list contains an attribute of provided name.
+
+```cs
+public class Product 
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    // other properties
+    public ICollection<Attribute> Attributes { get; set; }
+}
+
+public class Attribute 
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+}
+```
+
+Query object:
+```cs
+public class ProductQuery
+{
+    [WithAnyProperty("Attributes.Name")]
+    public string AttributeName { get; set; }
+}
+
+var result = productsQueryable.BuildQuery(new ProductQuery { AttributeName = "Fa" });
+```
+The resulting query will contain only the products conaining at least one attribute named "Fa".
