@@ -199,9 +199,11 @@ public class Person
    public ICollection<Car> Cars { get; set; }
 }
 
-///
+//more code
+
 public class CarQuery
 {
+    [WithProperty]
     public bool? WithOwner { get; set; }
 }
 
