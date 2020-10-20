@@ -178,3 +178,33 @@ public class ProductQuery
 var result = productsQueryable.BuildQuery(new ProductQuery { AttributeName = "Fa" });
 ```
 The resulting query will contain only the products conaining at least one attribute named "Fa".
+
+### WithProperty
+Used to determine whether or not an entity has a value inside a navigation reference. Decorates only boolean properties.
+
+Example - we want returned all the cars having an owner.
+
+```cs
+public class Car
+{
+    public int Id { get; set; }
+    public string Model { get; set; }
+    public Person Owner { get; set; }
+}
+
+public class Person 
+{
+   public int Id [ get; set; }
+   public string FirstName { get; set; }
+   public ICollection<Car> Cars { get; set; }
+}
+
+///
+public class CarQuery
+{
+    public bool? WithOwner { get; set; }
+}
+
+var result = Context.Cars.BuildQuery(new CarQuery { WithOwner = true });
+```
+The resulting query will returned all the car's whose **Owner** property is not null.
