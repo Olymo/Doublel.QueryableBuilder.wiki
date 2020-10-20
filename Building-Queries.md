@@ -127,7 +127,23 @@ var query = new ComplexishProductQuery
 };
 var result = datasource.BuildQuery(query);
 //The resulting query would be best described with the follwing expression:
-var query = dataSource.Where(x => x.Name.Contains("Fo") && x.Price == 22 && x.BrandName.StartsWith("Fa"));
+dataSource.Where(x => x.Name.Contains("Fo") && x.Price == 22 && x.BrandName.StartsWith("Fa"));
+```
+
+### QueryProperties
+Same rules apply as with QueryProperty except that it is designed to work to compare against several properties at the same time.
+Use it with at least 3 parameters - **operator** and **two or more properties**.
+
+Example:
+```cs
+public class TestUserSearch
+{
+    [QueryProperties(ComparisonOperator.Contains, "FirstName", "Username")]
+    public string Keyword { get; set; }
+}
+var result = datasource.BuildQuery(new { Keyword = "Fa" });
+//The resulting query would be best described with the follwing expression:
+dataSource.Where(x => x.FirstName.Contains("Fa") || x.Username.Contains("Fa"));
 ```
 
 
