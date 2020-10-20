@@ -75,12 +75,16 @@ public class ProductQuery
 Using the query object above, the resulting query will contain all the products containing "test" in their name, regardless of the text-case.   
 
 ## Available Query attributes
-Currently, there are **QueryProperty**, **QueryProperties**, **WithQueryProperty**, each serving for different query building scenarios.
+Currently, there are:
+1. **QueryProperty**, 
+2. **QueryProperties**, 
+3. **WithQueryProperty**
+4. **WithAnyProperty**
 
 ### QueryProperty
 Includes decorated property to a query building process. 
 
-Scenarios:
+Overloads:
 
 1. _**Default Constructor**_
   ```cs
